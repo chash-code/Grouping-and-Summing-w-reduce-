@@ -1,0 +1,12 @@
+function sortedCategoryNames(categories) {
+  const counts = categories.reduce((acc, curr) => {
+    acc[curr] = (acc[curr] || 0) + 1;
+    return acc;
+  }, {});
+  // Use Object.entries and sort by counts (descending)
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(entry => entry[0]);
+}
+
+console.log(sortedCategoryNames(categories));
